@@ -1,0 +1,38 @@
+# To save encoders for Streamlit 
+def save_all_encoders(datacopy, state_encoding, filename='encoders.pkl'):
+    encoders = {}
+
+    # Timely response encoder
+    timely_encoder = LabelEncoder().fit(datacopy['Timely_response_encoded'])
+    encoders['Timely_response'] = timely_encoder
+
+    # Consumer disputed encoder
+    consumer_encoder = LabelEncoder().fit(datacopy['Consumer_disputed_modify'])
+    encoders['Consumer_disputed'] = consumer_encoder
+
+    # Company response encoder
+    company_response_encoder = LabelEncoder().fit(datacopy['Company response'])
+    encoders['Company_response'] = company_response_encoder
+
+    # Product encoder
+    prod_encoder = LabelEncoder().fit(datacopy['Prod_brand'])
+    encoders['Product'] = prod_encoder
+
+    # Issue encoder
+    issue_encoder = LabelEncoder().fit(datacopy['Issue_brand'])
+    encoders['Issue'] = issue_encoder
+
+    # Company frequency encoder (stores mapping, not LabelEncoder)
+    company_freq_map = datacopy['Company_filter'].value_counts().to_dict()
+    encoders['Company_frequency'] = company_freq_map
+
+    # State encoder (mapping dict)
+    encoders['State'] = state_encoding
+
+    # Save all encoders
+    joblib.dump(encoders, filename)
+    print(f"Encoders saved to {filename}")
+    return encoders
+
+# Save all encoders to a file
+save_all_encoders(datacopy, state_encoding)

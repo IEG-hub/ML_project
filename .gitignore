@@ -1,0 +1,11 @@
+# Python-generated files
+__pycache__/
+/
+build/
+dist/
+wheels/
+*.egg-info
+*.py
+*.pkl
+# Virtual environments
+.venv

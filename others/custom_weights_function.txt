@@ -1,0 +1,24 @@
+from sklearn.utils.class_weight import compute_class_weight
+# ESTRATEGIA 2: PESOS DE CLASE PERSONALIZADOS
+def calculate_custom_class_weights(y_train, focus_classes=[4, 5]):
+    """
+    Calcula pesos que favorecen las clases objetivo
+    """
+    # Pesos base balanceados
+    classes = np.unique(y_train)
+    base_weights = compute_class_weight('balanced', classes=classes, y=y_train)
+    
+    # Crear diccionario de pesos
+    class_weights = dict(zip(classes, base_weights))
+    
+    # Multiplicar por factor extra para clases objetivo
+    for cls in focus_classes:
+        if cls in class_weights:
+            class_weights[cls] *= 2.0  # Factor de énfasis adicional
+    
+    return class_weights
+
+
+custom_weights = calculate_custom_class_weights(y_train_balanced)
+
+Despues de crear esta funcion en los modelos en lugar de poner class_weight = 'balanced' hay que poner class_weight = custom_weights y asi le decimos al modelo que le de los pesos que he definido
