@@ -20,9 +20,9 @@ ML_project
 │   
 ├── models
 │   ├── Tree_clf_trained_model.pkl: Decision Tree model
-│   ├── RF_trained_model.pkl: Random Forest
+│   ├── RF_trained_model.pkl: Random Forest model
 |   ├── xgb_trained_model.pkl: XgBoost model
-|   ├── voting_trained_model.pkl: Voting using RandomForest and XgBoost model
+|   ├── voting_trained_model.pkl: Voting using RandomForest and XgBoost models
 │   └── xgb_final_model.pkl: Selected final model
 ├── app
 │   ├── CompanyResponse_ML_app.py: Code for app prototype.
@@ -38,4 +38,4 @@ ML_project
 ## Instructions
 
 1. I use **UV** to create the environment and add the dependencies.
-2. The requirements.txt file contains the dependencies needed for the app prototype.
+2. The requirements.txt file contains the needed dependencies  for the app prototype.
